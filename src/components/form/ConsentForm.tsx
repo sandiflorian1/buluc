@@ -215,7 +215,7 @@ export default function ConsentForm() {
             className="mr-2 my-2"
             {...register('newsletter')}
           />
-          <span>Sunt de acors să primesc pe email newsletterul Buluc, cu noutăți despre cursuri, ateliere și alte evenimente</span>
+          <span>Sunt de acord să primesc pe email newsletterul Buluc, cu noutăți despre cursuri, ateliere și alte evenimente</span>
         </label>
         <p className="pb-2">Abonarea este opțională. Te poți dezabona oricând din linkul inclus în fiecare newsletter.</p>
 
