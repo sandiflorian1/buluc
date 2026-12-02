@@ -3,7 +3,7 @@ import { FaInstagram, FaFacebook, FaWhatsapp } from "react-icons/fa";
 import MainLayout from "../components/layouts/MainLayout";
 import CardContainer from '../components/cards/CardContainer';
 import { FadeInAnimation } from "../components/animations/Animations";
-import { emailHandlerNetlify } from '../components/utils/emailHandlerNetlify';
+import { emailHandlerCPannel } from '../components/utils/emailHandlerCPannel';
 
 const escapeHtml = (value: string) =>
 	value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
@@ -22,9 +22,8 @@ const ContactForm = () => {
 		try {
 			const emailHTML = `<p>Mesaj nou de la <strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}):</p><p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>`;
 
-			await emailHandlerNetlify({
-				to_email: 'contact@buluc.org',
-				user_email: email,
+			await emailHandlerCPannel({
+				to: 'contact@buluc.org',
 				reply_to: email,
 				subject: `[Contact] ${subject}`,
 				message: emailHTML,

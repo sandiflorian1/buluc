@@ -133,7 +133,7 @@ export default function ConsentForm() {
               {...register('address', {
                 required: 'Adresa este obligatorie',
               })} />
-            {errors.phone && <span className='error'>{errors.phone.message}</span>}
+            {errors.address && <span className='error'>{errors.address.message}</span>}
           </label>
 
           <label className='w-1/4 mb:w-full'>

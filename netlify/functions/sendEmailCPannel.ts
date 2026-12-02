@@ -14,7 +14,7 @@ export const handler: Handler = async (event) => {
 
   try {
     if (!event.body) throw new Error("Missing request body");
-    const { to, subject, message, form, user_email } = JSON.parse(event.body);
+    const { to, subject, message, form, user_email, reply_to } = JSON.parse(event.body);
     const attachments = form ? [{ filename: "consimtamant.pdf", content: form.replace(/^data:application\/pdf;base64,/, ""), encoding: "base64" }] : [];
 
     // Configurare SMTP din cPanel
@@ -31,6 +31,7 @@ export const handler: Handler = async (event) => {
     await transporter.sendMail({
       from: `"Buluc" <buluc@buluc.org>`,
       to:[to],
+      ...(reply_to && { replyTo: reply_to }),
       subject,
       html: `<p>${message}</p>`,
       attachments: attachments,
