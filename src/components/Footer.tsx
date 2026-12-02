@@ -5,7 +5,7 @@ import NewsletterForm from "./form/NewsletterForm";
 
 function Footer() {
 	const { pathname } = useLocation();
-	const hideNewsletterOn = ['/newsletter-succes', '/consimtamant', '/consimtamant-success'];
+	const hideNewsletterOn = ['/newsletter-succes', '/consimtamant', '/consimtamant-avansati', '/consimtamant-success'];
 	const showNewsletter = !hideNewsletterOn.includes(pathname);
 	return (
 		<>

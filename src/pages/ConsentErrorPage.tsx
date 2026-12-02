@@ -58,7 +58,7 @@ export default function ConsentErrorPage() {
 
           {errorMessage && (
             <div className="mb-8 p-4 bg-red-50 border border-red-200 rounded-lg max-w-2xl">
-              <p className="text-sm text-red-700">
+              <p className="text-sm mb:text-[0.9rem] text-red-700">
                 <strong>Detalii eroare:</strong> {errorMessage}
               </p>
             </div>

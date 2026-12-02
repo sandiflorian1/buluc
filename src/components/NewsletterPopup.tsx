@@ -5,7 +5,7 @@ import { FaEnvelope, FaTimes } from 'react-icons/fa';
 import NewsletterForm from './form/NewsletterForm';
 import IMAGES from '../assets/Images';
 
-const hideOn = ['/newsletter-succes', '/consimtamant', '/consimtamant-success'];
+const hideOn = ['/newsletter-succes', '/consimtamant', '/consimtamant-avansati', '/consimtamant-success'];
 
 const NewsletterPopup: React.FC = () => {
   const [open, setOpen] = useState(false);

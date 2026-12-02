@@ -10,6 +10,8 @@ export interface ConsentParams {
   signature?: string | null;
 }
 
+const stripDiacritics = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 export async function modifyConsentPdf(params: ConsentParams) {
   const { name, address, phone, period, email, signature } = params;
   const dateNumber = getCurrentDateTimeAsNumber();
@@ -40,7 +42,7 @@ export async function modifyConsentPdf(params: ConsentParams) {
   // Page 1
   textFields.forEach((field) => {
     if (field.text) {
-      page1.drawText(field.text, {
+      page1.drawText(stripDiacritics(field.text), {
         x: field.x,
         y: field.y,
         size: 11,

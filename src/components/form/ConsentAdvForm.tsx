@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useHistory } from 'react-router-dom';
+import { FaEraser } from 'react-icons/fa';
 import SignatureCanvas from 'react-signature-canvas';
 import { modifyAdvConsentPdf } from '../utils/modifyAdvConsentPdf';
 import { emailHandlerNetlify } from '../utils/emailHandlerNetlify'
 import { emailHandlerCPannel } from '../utils/emailHandlerCPannel'
+import { newsletterHandler } from '../utils/newsletterHandler'
 import SimpleCard from '../cards/SimpleCard';
 import '../../css/form35.css';
 
@@ -18,6 +20,7 @@ interface ConsentAdvFormData {
   address: string;
   phone: string;
   period: '1' | '2';
+  newsletter?: boolean;
 }
 
 export default function ConsentAdvForm() {
@@ -51,10 +54,8 @@ export default function ConsentAdvForm() {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
       }
-
-      downloadPdf(pdfBlob, "Consimtamant Challenge Yourself.pdf");
 
       const emailHTML = `<p> Cursantul ${data.name}, cu email-ul ${data.email}, a semnat consimțământul. Si a primit fisierul atașat.</p>`
 
@@ -71,6 +72,16 @@ export default function ConsentAdvForm() {
       //   message: "Mulțumim ca ai completat acordul de participare și confidențialitate privind participarea la cursurile Buluc. Acest formular nu te obligă la continuarea cursului, dar este necesar si pentru participarea la prima ședință.",
       //   form: `data:application/pdf;base64,${base64pdf}`,
       // });
+
+      if (data.newsletter) {
+        try {
+          await newsletterHandler({ email: data.email, name: data.name }, { successToast: false });
+        } catch (e) {
+          console.error('Newsletter subscription failed', e);
+        }
+      }
+
+      downloadPdf(pdfBlob, "Consimtamant Challenge Yourself.pdf");
 
       reset();
       signatureRef.current?.clear();
@@ -101,6 +112,7 @@ export default function ConsentAdvForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('name', {
                 required: 'Numele este obligatoriu',
                 pattern: {
@@ -116,6 +128,7 @@ export default function ConsentAdvForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('address', {
                 required: 'Adresa este obligatorie',
               })} />
@@ -127,6 +140,7 @@ export default function ConsentAdvForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('phone', {
                 required: 'Telefonul este obligatoriu',
                 pattern: {
@@ -142,6 +156,7 @@ export default function ConsentAdvForm() {
             <input
               type="email"
               size={30}
+              className="w-full"
               {...register('email', { required: 'Emailul este obligatoriu' })}
             />
             {errors.email && <span className='error'>{errors.email.message}</span>}
@@ -194,9 +209,31 @@ export default function ConsentAdvForm() {
         <p className="mb-2">Părțile se obligă să aplice toate măsurile tehnice și operaționale adecvate în vederea protejării datelor cu caracter personal împotriva oricăror pierderi, modificări, dezvăluiri sau acces neautorizat și împotriva procesării ilegale.</p>
         <p className="mb-4">Părțile se obligă să respecte clauzele de confidențialitate prevăzute în consimțământ.</p>
 
+        <h5 className="pb-4">Abonare la newsletter </h5>
+        <label className="flex flex-row items-center mb-2">
+          <input
+            type="checkbox"
+            className="mr-2 my-2"
+            {...register('newsletter')}
+          />
+          <span>Sunt de acord să primesc pe email newsletterul Buluc, cu noutăți despre cursuri, ateliere și alte evenimente</span>
+        </label>
+        <p className="pb-2">Abonarea este opțională. Te poți dezabona oricând din linkul inclus în fiecare newsletter.</p>
+
         <div className="mt-6" style={{ width: isMobile ? 200 : 500 }}>
           <p className="mb-4">Am luat la cunoștință,</p>
-          <p className="text"> Semnătura:* </p>
+          <div className="flex justify-between items-end mb-1">
+            <p className="text"> Semnătura:* </p>
+            <button
+              type="button"
+              onClick={() => signatureRef.current?.clear()}
+              className="text-orange text-lg hover:opacity-70"
+              aria-label="Șterge semnătura"
+              title="Șterge semnătura"
+            >
+              <FaEraser />
+            </button>
+          </div>
           <div className="signarure">
             <SignatureCanvas
               ref={signatureRef}

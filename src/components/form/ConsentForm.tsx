@@ -113,6 +113,7 @@ export default function ConsentForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('name', {
                 required: 'Numele este obligatoriu',
                 pattern: {
@@ -128,6 +129,7 @@ export default function ConsentForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('address', {
                 required: 'Adresa este obligatorie',
               })} />
@@ -139,6 +141,7 @@ export default function ConsentForm() {
             <input
               type="text"
               size={25}
+              className="w-full"
               {...register('phone', {
                 required: 'Telefonul este obligatoriu',
                 pattern: {
@@ -154,6 +157,7 @@ export default function ConsentForm() {
             <input
               type="email"
               size={30}
+              className="w-full"
               {...register('email', { required: 'Emailul este obligatoriu' })}
             />
             {errors.email && <span className='error'>{errors.email.message}</span>}
