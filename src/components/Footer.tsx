@@ -39,7 +39,7 @@ function Footer() {
 								href="https://www.google.com/maps/place/Buluc/@44.4544214,26.0945763,17z/data=!3m1!4b1!4m6!3m5!1s0x40b1f97ee0b335e5:0x29cc88d7ed8ecf20!8m2!3d44.4544176!4d26.0971512!16s%2Fg%2F11tfysv30j?entry=ttu"
 								target="_blank"
 							>
-								<p>Strada Madrid 4</p>
+								<p>Spǎtarului, 41, cartierul Armenesc</p>
 							</a>
 						</div>
 

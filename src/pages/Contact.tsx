@@ -3,29 +3,42 @@ import { FaInstagram, FaFacebook, FaWhatsapp } from "react-icons/fa";
 import MainLayout from "../components/layouts/MainLayout";
 import CardContainer from '../components/cards/CardContainer';
 import { FadeInAnimation } from "../components/animations/Animations";
-import { emailHandler } from '../components/utils/emailHandler';
+import { emailHandlerNetlify } from '../components/utils/emailHandlerNetlify';
+
+const escapeHtml = (value: string) =>
+	value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 const ContactForm = () => {
 	const [name, setName] = useState('');
 	const [email, setEmail] = useState('');
 	const [subject, setSubject] = useState('');
 	const [message, setMessage] = useState('');
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	const sendEmail = async (e: any) => {
+	const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		const form = e.currentTarget;
+		setIsSubmitting(true);
 		try {
-			await emailHandler(
-				{
-					user_email: email,
-					subject: subject,
-					message: message,
-					from_name: name,
-					to_name: 'Buluc',
-					reply_to: email,
-				}
-			);
+			const emailHTML = `<p>Mesaj nou de la <strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}):</p><p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>`;
+
+			await emailHandlerNetlify({
+				to_email: 'contact@buluc.org',
+				user_email: email,
+				reply_to: email,
+				subject: `[Contact] ${subject}`,
+				message: emailHTML,
+			});
+
+			setName('');
+			setEmail('');
+			setSubject('');
+			setMessage('');
+			form.reset();
 		} catch (error) {
 			console.error(error);
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 
@@ -78,12 +91,14 @@ return (
 								/>
 
 								<div className="flex mb-4">
-									<input type="checkbox" name="gdpr-accept" value="1" aria-invalid="false" className='w-[12px]' />
+									<input type="checkbox" name="gdpr-accept" value="1" aria-invalid="false" className='w-[12px]' required />
 									<p className="mb-0 ml-2">
 										Sunt de acord cu <a href="politica-de-confidentialitate/" className='underline'>Politica de Confidențialitate</a>.
 									</p>
 								</div>
-								<button type="submit" className="bg-red px-4 py-2 br text-white">Trimite</button>
+								<button type="submit" disabled={isSubmitting} className="bg-red px-4 py-2 br text-white disabled:opacity-60">
+									{isSubmitting ? 'Se trimite...' : 'Trimite'}
+								</button>
 							</form>
 						</div>
 					</div>

@@ -216,7 +216,7 @@ const teamMembers: ITeamMember[] = [
 
 const colaboratori: ITeamMember[] | null = null;
 
-const LocDeJoacaText = "Ne adunǎm Buluc în sufrageria unei vile interbelice din 1920 amplasatǎ în cartierului Dorobanți. Un spațiu creativ și versatil, cu o terasă primitoare unde ne strângem seară de seară. Locul nostru de joacă cu o atmosferă intimă și călduroasă care inspiră la creativitate."
+const LocDeJoacaText = "Ne adunǎm Buluc în sufrageria unei vile interbelice din 1930 amplasatǎ în cartierului Armenesc.  Un hub cultural care adună #buluc oameni ce simt, gândesc și se inspiră reciproc.\nUn spațiu creativ, construit în jurul ideii de comunitate, în care găzduim cursuri, ateliere, evenimente și proiecte care încurajează explorarea, expresia personală și dialogul. Cu o sufragerie primitoare și o terasă care completează atmosfera casei, Buluc rămâne un loc deschis ideilor și oamenilor care le dau viață."
 const MisiuneText = "Misiunea noastră este să adunăm #buluc oameni ce simt, gândesc și se inspiră reciproc. Ne dorim să creăm conexiuni autentice, să încurajăm creativitatea și să inspirăm creșterea personală și culturală în cadrul unei experiențe de care ți se face dor."
 const MisiuneTextBanner = "este o companie independentă de artiști înființată în anul 2021, care își propune să activeze în domeniul artistic atât prin experiențe creative cât și prin activități ce presupun dezvoltarea personală și educația prin artă."
 

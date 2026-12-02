@@ -43,7 +43,7 @@ export default function TitleBanner ({ title, imageHeight = '60vh', bgImg, text,
           <div className="px-[20vw] mb:px-[10vw] h-full flex flex-col justify-end">
             {!isMobile &&(<div className="bg-text">
                 <h1 className={`text-${colorText}`} style={{ textShadow: colorText === 'white' ? '1px 1px 2px black' : '1px 1px 2px white'}}>{title}</h1>
-                <p className={`text-${colorText} ${textClass} `} style={{ textShadow: colorText === 'white' ? '1px 1px 2px black' : '1px 1px 2px white'}}>
+                <p className={`text-${colorText} ${textClass} whitespace-pre-line`} style={{ textShadow: colorText === 'white' ? '1px 1px 2px black' : '1px 1px 2px white'}}>
                   {text}
                 </p>
               </div>
@@ -55,7 +55,7 @@ export default function TitleBanner ({ title, imageHeight = '60vh', bgImg, text,
           <div className="h-full flex flex-col justify-end bg-white p-[5vw] br mt-4">
             <div className="">
               <h1>{title}</h1>
-              <p>
+              <p className="whitespace-pre-line">
                 {text}
               </p>
             </div>

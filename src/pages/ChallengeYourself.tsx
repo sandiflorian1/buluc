@@ -35,7 +35,7 @@ export default function ChallengeYourself() {
             </p>
 
             <p className="pb-2">
-              Ne întâlnim o dată pe săptămână, într-o sufragerie interbelică din 1920, unde ne întoarcem atenția către noi și ne jucăm.
+              Ne întâlnim o dată pe săptămână, într-o sufragerie interbelică din 1930, din cartierul Armenesc, unde ne întoarcem atenția către noi și ne jucăm.
             </p>
 
             <p className="">
@@ -52,7 +52,7 @@ export default function ChallengeYourself() {
           title="Unde se întâmplă?"
         >
           <p className="">
-            La locul nostru de joacă de pe str. Madrid 4. În sufrageria unei case interbelice din 1920 în zona Dorobanți. Un spațiu creativ si versatil, ce dispune şi de o terasa exterioară unde ne adunăm buluc seară de seară.
+            La locul nostru de joacǎ de pe str. Spǎtarului, 41. În sufrageria unei vile interbelice din 1930 amplasatǎ în cartierului Armenesc. Un spațiu creativ, cu o sufragerie primitoare și o terasă care completează atmosfera casei, unde ne adunǎm buluc searǎ de searǎ. 
           </p>
         </BannerTextAbsolute>
 

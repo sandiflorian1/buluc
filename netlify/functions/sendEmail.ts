@@ -24,7 +24,7 @@ export const handler: Handler = async (event) => {
 
     const data = JSON.parse(event.body);
 
-    const { user_email, subject, message, form, filename, to_email } = data;
+    const { user_email, subject, message, form, filename, to_email, reply_to } = data;
 
     const toEmail = to_email || "buluc.arhiva@gmail.com";
 
@@ -49,6 +49,7 @@ export const handler: Handler = async (event) => {
     const { data: result, error } = await resend.emails.send({
       from: `Asociatia Buluc <onboarding@resend.dev>`, 
       to: [toEmail],
+      ...(reply_to && { replyTo: reply_to }),
       subject: subject || "Formular PDF",
       html: `<p>${message}</p>`,
       attachments,
