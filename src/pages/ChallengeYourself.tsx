@@ -124,7 +124,7 @@ export default function ChallengeYourself() {
         <FadeInViewPortAnimation className="mb-20 mb:mb-10">
           <div className="w-[100vw] relative mb:w-full">
             <SimpleSlider
-              images={[IMAGES.Show4, IMAGES.Show2, IMAGES.Show3, IMAGES.Show1, IMAGES.Show5, IMAGES.Show7, IMAGES.Show8, IMAGES.Show9]}
+              images={[IMAGES.ceUrmeaza1, IMAGES.ceUrmeaza2, IMAGES.ceUrmeaza3, IMAGES.ceUrmeaza5]}
               className="w-[100vh] h-[80vh] overflow-hidden"
             ></SimpleSlider>
             <div className="absolute w-[30vw] bottom-0 left-[20vw] pb-20 mb:relative mb:w-full mb:left-0 mb:bg-white mb:p-8">
