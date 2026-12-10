@@ -55,7 +55,7 @@ const IMAGES = {
     dinIntamplare: new URL('/src/assets/images/in-sufragerie/teatru/din-intamplare.webp', import.meta.url).href,
     CYImage1: new URL('/src/assets/images/challenge/challenge-yourself/image1.jpeg', import.meta.url).href,
     CYImage2: new URL('/src/assets/images/challenge/challenge-yourself/image2.jpeg', import.meta.url).href,
-    CYImage3: new URL('/src/assets/images/challenge/challenge-yourself/image3.webp', import.meta.url).href,
+    CYImage3: new URL('/src/assets/images/challenge/challenge-yourself/image3.jpg', import.meta.url).href,
     CYImage4: new URL('/src/assets/images/challenge/challenge-yourself/image4.jpg', import.meta.url).href,
     CYImage5: new URL('/src/assets/images/challenge/challenge-yourself/image5.jpeg', import.meta.url).href,
     CYImage6: new URL('/src/assets/images/challenge/challenge-yourself/image6.jpg', import.meta.url).href,
@@ -76,6 +76,7 @@ const IMAGES = {
     ceUrmeaza3: new URL('/src/assets/images/challenge/challenge-yourself/ce urmeaza 3.jpg', import.meta.url).href,
     ceUrmeaza4: new URL('/src/assets/images/challenge/challenge-yourself/ce urmeaza 4.jpg', import.meta.url).href,
     ceUrmeaza5: new URL('/src/assets/images/challenge/challenge-yourself/ce urmeaza 5.jpg', import.meta.url).href,
+    ceUrmeaza6: new URL('/src/assets/images/challenge/challenge-yourself/ce urmeaza 6.jpg', import.meta.url).href,
 
     Office6: new URL('/src/assets/images/challenge/office/office6.webp', import.meta.url).href,
     grafica1: new URL('/src/assets/images/challenge/office/grafica1.webp', import.meta.url).href,

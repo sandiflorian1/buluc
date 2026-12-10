@@ -46,15 +46,16 @@ const MisiuneSection: React.FC = () => {
 }
 
 const LocatieSection: React.FC = () => {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
   return (
     <div className="locatie relative mb:mx-[10vw] pb-10">
       <img className="caracter-despre" src={IMAGES.caracter1} loading="lazy" alt="Image 1" />
       <TitleBanner
         title="loc de joaca"
-        text={LocDeJoacaText}
+        text={isMobile ? LocDeJoacaText.replace("\n", " ") : LocDeJoacaText}
         colorText="white"
         imageHeight='70vh'
-        images={[IMAGES.locDeJoaca4, IMAGES.locDeJoaca2, IMAGES.locDeJoaca3, IMAGES.locDeJoaca1]}
+        images={[IMAGES.locDeJoaca4]}
         fullScreen
       />
     </div>

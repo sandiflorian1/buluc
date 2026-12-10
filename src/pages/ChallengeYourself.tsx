@@ -91,30 +91,23 @@ export default function ChallengeYourself() {
         </FadeInViewPortAnimation>
 
         {!isMobile && (<div className="galery w-full mb-20 mb:mb-10">
-          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4'>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4">
-              {Galery1.map((image, index) => (
-                <div key={index} className="overflow-hidden">
-                  <img
-                    src={image}
-                    alt={`image ${index + 1}`}
-                    className="rounded-lg shadow-md"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4">
-              {Galery2.map((image, index) => (
-                <div key={index} className="rounded-lg overflow-hidden">
-                  <img
-                    src={image}
-                    alt={`image ${index + 1}`}
-                    className="rounded-lg shadow-md"
-                  />
-                </div>
-              ))}
-            </div>
+          <div className='grid grid-cols-2 gap-4'>
+            {[
+              { images: Galery1, rows: 'grid-rows-[1fr_2fr]' },
+              { images: Galery2, rows: 'grid-rows-[2fr_1fr]' },
+            ].map(({ images, rows }, galeryIndex) => (
+              <div key={galeryIndex} className={`grid grid-cols-2 ${rows} gap-4 h-[40vw]`}>
+                {images.map((image, index) => (
+                  <div key={index} className="rounded-lg overflow-hidden shadow-md">
+                    <img
+                      src={image}
+                      alt={`image ${galeryIndex * images.length + index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>)}
 
@@ -124,7 +117,9 @@ export default function ChallengeYourself() {
         <FadeInViewPortAnimation className="mb-20 mb:mb-10">
           <div className="w-[100vw] relative mb:w-full">
             <SimpleSlider
-              images={[IMAGES.ceUrmeaza1, IMAGES.ceUrmeaza2, IMAGES.ceUrmeaza3, IMAGES.ceUrmeaza5]}
+              images={isMobile
+                ? [IMAGES.ceUrmeaza3, IMAGES.ceUrmeaza4, IMAGES.ceUrmeaza5]
+                : [IMAGES.ceUrmeaza1, IMAGES.ceUrmeaza2, IMAGES.ceUrmeaza3]}
               className="w-[100vh] h-[80vh] overflow-hidden"
             ></SimpleSlider>
             <div className="absolute w-[30vw] bottom-0 left-[20vw] pb-20 mb:relative mb:w-full mb:left-0 mb:bg-white mb:p-8">
